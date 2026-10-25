@@ -79,7 +79,5 @@ Backend: http://127.0.0.1:8000
 
 **Minsuh Joo: AI & Backend**
 
-* **LLM Architecture**: Designed the LangGraph-based counseling workflow, structuring empathetic response generation, answer-sufficiency assessment, and conditional dialogue routing.
-
-* **Speech-to-Text (STT)**: Implemented the speech recognition pipeline using Silero VAD and whisper.cpp, incorporating speech-boundary detection and pre-speech buffering for reliable transcription.
-
+* **LLM Architecture**: Proposed the project's core objective of generating psychological profiling reports based on Satir's Iceberg Model, using information gathered through conversations with users. Designed and implemented a LangGraph-based dialogue workflow with conditional routing to collect the information required for report generation. Developed a reflection mechanism to generate empathetic responses and an answer-sufficiency assessment process to identify incomplete or ambiguous user responses and trigger follow-up questions. Implemented dialogue routing logic to fill the information slots obtained from the conversation.
+* **Speech-to-Text (STT) & Latency Optimization**: Implemented the speech recognition pipeline using Silero VAD and whisper.cpp, incorporating speech-boundary detection and pre-speech buffering to improve transcription reliability. Identified sequential execution of reflection, answer-sufficiency assessment, and next-question generation as a major source of latency, initially resulting in average response times of 6–8 seconds. Redesigned the workflow to execute reflection generation and the combined sufficiency assessment/next-question generation process in parallel, reducing average user-perceived response latency to 1.44 seconds.
