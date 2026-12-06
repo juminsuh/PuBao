@@ -70,10 +70,10 @@ Backend: http://127.0.0.1:8000
 **Minsuh Joo: AI & Backend**
 
 * **LLM Architecture & Latency Optimization**
- * Designed a LangGraph-based dialogue workflow with conditional routing, a reflection mechanism to generate empathetic responses and an answer-sufficiency assessment process to identify incomplete or ambiguous user responses and trigger follow-up questions.
- * Identified sequential execution of reflection, answer-sufficiency assessment, and next-question generation as a major source of latency, initially resulting in average response times of 6 seconds. Redesigned the workflow to execute reflection generation and the combined sufficiency assessment/next-question generation process in parallel, reducing average user-perceived response latency to 1.44 seconds.
- * Proposed the project's core objective of generating psychological profiling reports based on Satir's Iceberg Model, using information gathered through conversations with users.
+  * Designed a LangGraph-based dialogue workflow with conditional routing, a reflection mechanism to generate empathetic responses and an answer-sufficiency assessment process to identify incomplete or ambiguous user responses and trigger follow-up questions.
+  * Identified sequential execution of reflection, answer-sufficiency assessment, and next-question generation as a major source of latency, initially resulting in average response times of 6 seconds. Redesigned the workflow to execute reflection generation and the combined sufficiency assessment/next-question generation process in parallel, reducing average user-perceived response latency to 1.44 seconds.
+  * Proposed the project's core objective of generating psychological profiling reports based on Satir's Iceberg Model, using information gathered through conversations with users.
 
  
 * **Speech-to-Text (STT)**
- *  Implemented the speech recognition pipeline using Silero VAD and whisper.cpp, incorporating speech-boundary detection and pre-speech buffering to improve transcription reliability. 
+  *  Implemented the speech recognition pipeline using Silero VAD and whisper.cpp, incorporating speech-boundary detection and pre-speech buffering to improve transcription reliability. 
