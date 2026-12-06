@@ -11,41 +11,32 @@ The system combines **real-time speech processing, an empathy-first LLM workflow
 | Text-based interaction | Natural voice-based interaction |
 | Waiting for complete LLM responses disrupts the flow of emotionally sensitive conversations. | A low-latency pipeline enables immediate empathetic responses while separately assessing conversational progress. |
 
-### 2. Key Features
-* **Real-Time Voice Interaction**: Integrates speech recognition, LLM response generation, and speech synthesis.
-* **Empathy-First LLM Workflow**: Separates immediate response generation from answer-sufficiency assessment and follow-up question selection.
-* **Structured Self-Exploration**: Incorporates Satir's Iceberg Model and personal value exploration to guide conversations.
-* **Interactive 3D Environment**: Provides spatial onboarding before users enter the counseling interface.
-
-### 3. System Architecture
+### 2. System Architecture
 
 ![Image](./image.png)
 
-### 4. Methodology
+### 3. Methodology
 
-* **Voice Processing**
+* **Voice Interaction Pipeline**
 
   * Silero VAD detects speech boundaries, while pre-speech buffering and silence detection help preserve utterances and avoid unnecessary transcription requests.
   * Completed speech segments are transcribed using whisper.cpp. The resulting text is passed to the counseling pipeline.
   * For speech synthesis, GPT-SoVITS generates audio that is delivered through Raw PCM streaming and played continuously using AudioWorklet.
 
-* **Dual-Role LLM Architecture**
+* **Counseling Pipeline (LangGraph)**
 
   * The LangGraph-based counseling pipeline separates two responsibilities:
     * Response Generator: Produces an empathetic response with minimal reasoning overhead.
     * Dialogue Analyzer: Evaluates whether the user's response provides sufficient information for the current conversation stage.
-  * Conditional routing determines whether to proceed to the next stage or generate a follow-up question. This separation supports responsive interactions while maintaining structured dialogue progression.
-
-* **Counseling Framework**
-
+  * Conditional routing determines whether to proceed to the next stage or generate a follow-up question. This separation supports responsive interactions while maintaining structured dialogue progression
   * PuBaO draws on Satir's Iceberg Model to explore emotional and cognitive dimensions such as feelings, perceptions, expectations, yearnings, and the self.
   * The conversational flow includes rapport building, personal value exploration, guided conversation, and report generation.
 
-### 5. Experimental Results
+### 4. Experimental Results
 
 The project presentation reports an **average response generation time of 1.44 seconds** for the empathy-first LLM workflow. This result was reported during the project demo day rather than independently reproduced as a benchmark.
 
-### 6. Installation & Usage
+### 5. Installation & Usage
 
 #### Prerequisites
 Python 3.10+, Node.js 20+, Gemini API credentials, Required local speech models and services for voice functionality
@@ -75,7 +66,7 @@ Frontend (Counseling Screen): http://127.0.0.1:3000
 
 Backend: http://127.0.0.1:8000
 
-### 7. My Contributions
+### 6. My Contributions
 
 **Minsuh Joo: AI & Backend**
 
