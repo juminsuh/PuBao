@@ -28,9 +28,8 @@ The system combines **real-time speech processing, an empathy-first LLM workflow
   * The LangGraph-based counseling pipeline separates two responsibilities:
     * Response Generator: Produces an empathetic response with minimal reasoning overhead.
     * Dialogue Analyzer: Evaluates whether the user's response provides sufficient information for the current conversation stage.
-  * Conditional routing determines whether to proceed to the next stage or generate a follow-up question. This separation supports responsive interactions while maintaining structured dialogue progression
-  * PuBaO draws on Satir's Iceberg Model to explore emotional and cognitive dimensions such as feelings, perceptions, expectations, yearnings, and the self.
-  * The conversational flow includes rapport building, personal value exploration, guided conversation, and report generation.
+  * Based on dialogue analyzer's decision, a model asks a next stage quesstion or generates a follow-up question.
+  * After the conversation flow is done, a model generates a self-exploration report based on personal value and user's perception. 
 
 ### 4. Experimental Results
 
@@ -70,5 +69,11 @@ Backend: http://127.0.0.1:8000
 
 **Minsuh Joo: AI & Backend**
 
-* **LLM Architecture**: Proposed the project's core objective of generating psychological profiling reports based on Satir's Iceberg Model, using information gathered through conversations with users. Designed and implemented a LangGraph-based dialogue workflow with conditional routing to collect the information required for report generation. Developed a reflection mechanism to generate empathetic responses and an answer-sufficiency assessment process to identify incomplete or ambiguous user responses and trigger follow-up questions. Implemented dialogue routing logic to fill the information slots obtained from the conversation.
-* **Speech-to-Text (STT) & Latency Optimization**: Implemented the speech recognition pipeline using Silero VAD and whisper.cpp, incorporating speech-boundary detection and pre-speech buffering to improve transcription reliability. Identified sequential execution of reflection, answer-sufficiency assessment, and next-question generation as a major source of latency, initially resulting in average response times of 6–8 seconds. Redesigned the workflow to execute reflection generation and the combined sufficiency assessment/next-question generation process in parallel, reducing average user-perceived response latency to 1.44 seconds.
+* **LLM Architecture & Latency Optimization**
+ * Designed a LangGraph-based dialogue workflow with conditional routing, a reflection mechanism to generate empathetic responses and an answer-sufficiency assessment process to identify incomplete or ambiguous user responses and trigger follow-up questions.
+ * Identified sequential execution of reflection, answer-sufficiency assessment, and next-question generation as a major source of latency, initially resulting in average response times of 6 seconds. Redesigned the workflow to execute reflection generation and the combined sufficiency assessment/next-question generation process in parallel, reducing average user-perceived response latency to 1.44 seconds.
+ * Proposed the project's core objective of generating psychological profiling reports based on Satir's Iceberg Model, using information gathered through conversations with users.
+
+ 
+* **Speech-to-Text (STT)**
+ *  Implemented the speech recognition pipeline using Silero VAD and whisper.cpp, incorporating speech-boundary detection and pre-speech buffering to improve transcription reliability. 
